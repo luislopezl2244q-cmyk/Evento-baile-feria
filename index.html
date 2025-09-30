@@ -1,0 +1,119 @@
+```html
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Baile Feria 2025</title>
+
+  <!-- Evitar indexación -->
+  <meta name="robots" content="noindex,nofollow" />
+
+  <style>
+    body{font-family:sans-serif;margin:0;background:#f9f9f9;}
+    header{background:#c40000;color:#fff;padding:20px;text-align:center;}
+    header h1{margin:0;font-size:26px;}
+    main{max-width:900px;margin:30px auto;padding:0 16px;display:grid;grid-template-columns:1fr 300px;gap:24px;}
+    .card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.08);}
+    img{width:100%;border-radius:8px;margin-bottom:16px;}
+    h2{margin-top:0;}
+    .ticket{border:1px solid #ddd;border-radius:8px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+    .qty{display:flex;align-items:center;gap:6px;}
+    .btn{background:#c40000;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;}
+    .btn.secondary{background:#eee;color:#333;}
+    footer{text-align:center;color:#777;font-size:13px;margin:40px 0 20px;}
+    @media(max-width:860px){main{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Baile Feria 2025</h1>
+    <p>Centro de Espectáculos Yuhmu · Ixtenco · 1 Nov 2025 · 19:00 hrs</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <img src="https://via.placeholder.com/1200x600.png?text=Baile+Feria+2025" alt="Banner del evento">
+      <h2>Detalles</h2>
+      <p>¡Gran baile con Ponzoña Musical y más artistas! 🎶</p>
+      <ul>
+        <li>🕗 Hora: 19:00 hrs</li>
+        <li>📍 Lugar: Centro de Espectáculos Yuhmu</li>
+        <li>🎟️ Boletos digitales con QR</li>
+      </ul>
+    </section>
+
+    <aside class="card">
+      <h2>Compra boletos</h2>
+
+      <div class="ticket">
+        <div>
+          <strong>General</strong>
+          <small>$300</small>
+        </div>
+        <div class="qty">
+          <button class="btn secondary" onclick="changeQty('gen',-1)">−</button>
+          <span id="qty-gen">0</span>
+          <button class="btn secondary" onclick="changeQty('gen',1)">+</button>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div>
+          <strong>VIP</strong>
+          <small>$600</small>
+        </div>
+        <div class="qty">
+          <button class="btn secondary" onclick="changeQty('vip',-1)">−</button>
+          <span id="qty-vip">0</span>
+          <button class="btn secondary" onclick="changeQty('vip',1)">+</button>
+        </div>
+      </div>
+
+      <hr>
+      <div style="display:flex;justify-content:space-between">
+        <strong>Total:</strong>
+        <strong id="total">$0</strong>
+      </div>
+      <button class="btn" style="margin-top:12px;width:100%" onclick="pay()">Pagar con Mercado Pago</button>
+    </aside>
+  </main>
+
+  <footer>
+    © 2025 Evento Baile Feria
+  </footer>
+
+  <script>
+    const prices = {gen:300,vip:600};
+    const state = {gen:0,vip:0};
+
+    function changeQty(id,delta){
+      state[id]=Math.max(0,state[id]+delta);
+      document.getElementById('qty-'+id).textContent=state[id];
+      updateTotal();
+    }
+
+    function updateTotal(){
+      const total=state.gen*prices.gen+state.vip*prices.vip;
+      document.getElementById('total').textContent='$'+total;
+    }
+
+    function pay(){
+      if(state.gen===0 && state.vip===0){
+        alert("Selecciona al menos un boleto");
+        return;
+      }
+      if(state.gen>0 && state.vip===0){
+        // Boleto General $300
+        window.location='https://mpago.la/2uVSye1';
+      } else if(state.vip>0 && state.gen===0){
+        // Boleto VIP $600
+        window.location='https://mpago.la/2tJbcXX';
+      } else {
+        alert("Compra un solo tipo de boleto por transacción");
+      }
+    }
+  </script>
+</body>
+</html>
+```
